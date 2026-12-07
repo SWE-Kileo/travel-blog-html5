@@ -1,6 +1,6 @@
 # Travel Blog (HTML5 & CSS)
 
-Week 2 assignment for Web Programming at the University of the People.
+Week 2 assignment for Web Programming 1 at the University of the People.
 A small two-page travel blog built with plain HTML5 and CSS, with no JavaScript.
 
 ## Pages
