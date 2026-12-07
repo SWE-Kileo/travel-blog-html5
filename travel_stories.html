@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Blog | Travel Stories</title>
+
+  <style>
+    /* Include padding and borders in every element's width so that the
+       layout sizes below behave predictably. */
+    * { box-sizing: border-box; }
+
+    /* Page-wide look: a soft background makes the white content card stand out. */
+    body {
+      margin: 0;
+      padding: 30px;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #263238;
+      line-height: 1.6;
+    }
+
+    /* Centre the content in a card and cap its width so lines stay readable
+       on large screens. */
+    main {
+      max-width: 1000px;
+      margin: auto;
+      background: white;
+      padding: 28px;
+      border-radius: 12px;
+    }
+
+    h1 { color: #172b4d; margin-top: 0; }
+    .page-intro { color: #596773; }
+
+    /* Destination table: collapsed borders give clean single grid lines. */
+    table { width: 100%; border-collapse: collapse; margin: 24px 0 35px; }
+    th, td { border: 2px solid #468bb8; padding: 14px; text-align: center; }
+    th { background: #245b83; color: white; font-weight: bold; }
+
+    /* Alternate row colours (zebra striping) so each row is easy to follow. */
+    tbody tr:nth-child(even) { background: #eaf3f8; }
+    tbody tr:nth-child(odd)  { background: #fff; }
+
+    /* Attraction links look like links but only underline on hover,
+       which keeps the table tidy. */
+    .attraction-link { color: #1769aa; font-weight: bold; text-decoration: none; }
+    .attraction-link:hover { text-decoration: underline; }
+
+    /* Fixed-size thumbnails keep the table uniform. object-fit: cover crops
+       photos instead of stretching them. The hover fade and zoom tell
+       visitors that the picture is clickable. */
+    .attraction-photo {
+      width: 210px;
+      height: 135px;
+      object-fit: cover;
+      border-radius: 8px;
+      transition: opacity .25s, transform .25s;
+    }
+    .attraction-photo:hover { opacity: .65; transform: scale(1.04); }
+
+    /* Each story is separated by a line. scroll-margin-top leaves a small gap
+       above the heading after an in-page jump. */
+    .travel-story {
+      padding: 18px 0;
+      border-top: 2px solid #d9e3ea;
+      scroll-margin-top: 20px;
+    }
+    .travel-story h2 { color: #245b83; }
+    .travel-story a  { color: #1769aa; }
+
+    /* On phones, shrink padding, text and photos so the table fits the screen. */
+    @media (max-width: 600px) {
+      body { padding: 12px; }
+      main { padding: 16px; }
+      th, td { padding: 8px; font-size: 14px; }
+      .attraction-photo { width: 125px; height: 90px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Travel Destination</h1>
+    <p class="page-intro">Explore three famous destinations and select an attraction to read its travel story.</p>
+
+    <!-- The table pairs each destination with a clickable attraction photo.
+         Each link points to the matching story id further down this page. -->
+    <table>
+      <thead>
+        <tr><th>Destination</th><th>Attraction and Photo</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Paris, France</td>
+          <td>
+            <a class="attraction-link" href="#eiffel">Eiffel Tower<br>
+              <img class="attraction-photo" src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Eiffel Tower in Paris">
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>Rome, Italy</td>
+          <td>
+            <a class="attraction-link" href="#colosseum">Colosseum<br>
+              <img class="attraction-photo" src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Colosseum in Rome">
+            </a>
+          </td>
+        </tr>
+        <tr>
+          <td>New York, USA</td>
+          <td>
+            <a class="attraction-link" href="#liberty">Statue of Liberty<br>
+              <img class="attraction-photo" src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="New York City skyline">
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Destination Stories</h2>
+
+    <!-- Each story's id matches a link above. The "Back to top" link uses
+         href="#" so readers can return to the table without scrolling. -->
+    <section class="travel-story" id="eiffel">
+      <h2>Eiffel Tower – Paris</h2>
+      <p>The Eiffel Tower is one of the most recognised landmarks in France. Visitors can admire its iron structure, enjoy views across Paris and take photographs from the surrounding gardens.</p>
+      <a href="#">Back to top</a>
+    </section>
+
+    <section class="travel-story" id="colosseum">
+      <h2>Colosseum – Rome</h2>
+      <p>The Colosseum is an ancient Roman amphitheatre and an important symbol of Rome's history. Visitors can explore its impressive architecture and learn about events held there in ancient times.</p>
+      <a href="#">Back to top</a>
+    </section>
+
+    <section class="travel-story" id="liberty">
+      <h2>Statue of Liberty – New York</h2>
+      <p>The Statue of Liberty stands on Liberty Island in New York Harbor. It is a well-known symbol of freedom and a popular attraction for visitors exploring New York City.</p>
+      <a href="#">Back to top</a>
+    </section>
+  </main>
+</body>
+</html>

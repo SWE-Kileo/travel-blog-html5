@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Blog</title>
+
+    <style>
+        /* Lay the numbered destination buttons out in one row so that
+           visitors can compare all four continents at a glance. */
+        .destination-menu {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        /* Turn each link into a round button; a numbered circle keeps the
+           menu compact and is easy to tap on a phone. */
+        .destination-button {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+
+            /* Centre the number inside the circle. */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+
+            /* Declared here (not only on :hover) so the button animates
+               smoothly both when the pointer enters and when it leaves. */
+            transition: 0.3s;
+        }
+
+        /* One colour per continent helps visitors remember which number
+           belongs to which destination. */
+        .button-europe  { background-color: #FF5733; } /* Red-orange */
+        .button-asia    { background-color: steelblue; }
+        .button-america { background-color: lightgreen; }
+        .button-africa  { background-color: orange; }
+
+        /* Give visual feedback on hover so visitors know the circle is clickable. */
+        .destination-button:hover {
+            transform: scale(1.15);
+            opacity: 0.8;
+        }
+
+        /* Show only one continent at a time: hide every section first... */
+        .destination-section {
+            display: none;
+        }
+
+        /* ...then reveal the one whose id matches the link the visitor clicked.
+           :target makes this possible with pure CSS, so no JavaScript is needed. */
+        .destination-section:target {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <h1>Travel Blog</h1>
+    <p>Choose your destination:</p>
+
+    <!-- <nav> marks this block as the page's navigation menu, which also
+         helps screen readers and search engines understand the layout. -->
+    <nav class="destination-menu">
+        <!-- Each href starts with # so the link jumps to the element with
+             that id on this same page instead of loading a new page.
+             aria-label gives screen-reader users a name for a number-only link. -->
+        <a href="#europe"  class="destination-button button-europe"  aria-label="Europe">1</a>
+        <a href="#asia"    class="destination-button button-asia"    aria-label="Asia">2</a>
+        <a href="#america" class="destination-button button-america" aria-label="America">3</a>
+        <a href="#africa"  class="destination-button button-africa"  aria-label="Africa">4</a>
+    </nav>
+
+    <!-- Destination 1: Europe.
+         An ordered list (<ol>) ranks the countries, and a nested unordered
+         list (<ul>) shows the cities that belong to each country. -->
+    <section id="europe" class="destination-section">
+        <h2>Destination 1: Europe</h2>
+        <ol>
+            <li>France
+                <ul>
+                    <li>Paris</li>
+                    <li>Nice</li>
+                    <li>Marseille</li>
+                </ul>
+            </li>
+            <li>Italy
+                <ul>
+                    <li>Rome</li>
+                    <li>Florence</li>
+                    <li>Venice</li>
+                </ul>
+            </li>
+            <li>Greece
+                <ul>
+                    <li>Athens</li>
+                    <li>Thessaloniki</li>
+                    <li>Santorini</li>
+                </ul>
+            </li>
+        </ol>
+    </section>
+
+    <!-- Destination 2: Asia -->
+    <section id="asia" class="destination-section">
+        <h2>Destination 2: Asia</h2>
+        <ol>
+            <li>Japan
+                <ul>
+                    <li>Tokyo</li>
+                    <li>Kyoto</li>
+                    <li>Osaka</li>
+                </ul>
+            </li>
+            <li>China
+                <ul>
+                    <li>Beijing</li>
+                    <li>Shanghai</li>
+                    <li>Xi'an</li>
+                </ul>
+            </li>
+            <li>India
+                <ul>
+                    <li>New Delhi</li>
+                    <li>Mumbai</li>
+                    <li>Jaipur</li>
+                </ul>
+            </li>
+        </ol>
+    </section>
+
+    <!-- Destination 3: America -->
+    <section id="america" class="destination-section">
+        <h2>Destination 3: America</h2>
+        <ol>
+            <li>USA
+                <ul>
+                    <li>New York</li>
+                    <li>Los Angeles</li>
+                    <li>Chicago</li>
+                </ul>
+            </li>
+            <li>Canada
+                <ul>
+                    <li>Toronto</li>
+                    <li>Vancouver</li>
+                    <li>Montreal</li>
+                </ul>
+            </li>
+            <li>Brazil
+                <ul>
+                    <li>Rio de Janeiro</li>
+                    <li>Sao Paulo</li>
+                    <li>Belo Horizonte</li>
+                </ul>
+            </li>
+        </ol>
+    </section>
+
+    <!-- Destination 4: Africa -->
+    <section id="africa" class="destination-section">
+        <h2>Destination 4: Africa</h2>
+        <ol>
+            <li>Egypt
+                <ul>
+                    <li>Cairo</li>
+                    <li>Giza</li>
+                    <li>Aswan</li>
+                </ul>
+            </li>
+            <li>South Africa
+                <ul>
+                    <li>Cape Town</li>
+                    <li>Johannesburg</li>
+                    <li>Durban</li>
+                </ul>
+            </li>
+            <li>Morocco
+                <ul>
+                    <li>Casablanca</li>
+                    <li>Fez</li>
+                    <li>Marrakech</li>
+                </ul>
+            </li>
+        </ol>
+    </section>
+</body>
+</html>
